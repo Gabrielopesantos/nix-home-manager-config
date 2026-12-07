@@ -11,10 +11,10 @@
       "version_upper_bound": null,
       "release_prefix": null,
       "submodules": false,
-      "version": "v4.2.0",
-      "revision": "b32e5af258af249a7cab42f2cb0b6a9bb62e9898",
-      "url": "https://api.github.com/repos/JuliusBrussee/caveman/tarball/refs/tags/v4.2.0",
-      "hash": "sha256-hGYcJ7r2O/uEAmAfpox7Owht4LN8Rk2kn1y8BSMWpFk="
+      "version": "v5.1.0",
+      "revision": "10715b5f423f79393c5a4b34730d6ba4b34003e8",
+      "url": "https://api.github.com/repos/JuliusBrussee/caveman/tarball/refs/tags/v5.1.0",
+      "hash": "sha256-T985t1rbKbHstrs1xBmtq82B/BQuDJfwtVyd2DZpQDA="
     },
     "claude-plugin-karpathy-skills": {
       "type": "Git",
@@ -38,9 +38,9 @@
       },
       "branch": "main",
       "submodules": false,
-      "revision": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
-      "url": "https://github.com/mattpocock/skills/archive/abeeaf95660ba9e8b7c753eb38f441ca707a8823.tar.gz",
-      "hash": "sha256-fc5+qmchp1IQ/rQP1olWKC1eC4VdYhaB7YYzC3+JBe0="
+      "revision": "b2fb44151ea2afdfc7a15b5928eff495285e2dc4",
+      "url": "https://github.com/mattpocock/skills/archive/b2fb44151ea2afdfc7a15b5928eff495285e2dc4.tar.gz",
+      "hash": "sha256-FU/CPeAqkPG/uxgr5whV8KHBMIDeGlNlvnt8bJm4dt4="
     },
     "claude-plugins-official": {
       "type": "Git",
@@ -51,9 +51,9 @@
       },
       "branch": "main",
       "submodules": false,
-      "revision": "65adb96f26deb662f6a993f74347d0ccd1a61a52",
-      "url": "https://github.com/anthropics/claude-plugins-official/archive/65adb96f26deb662f6a993f74347d0ccd1a61a52.tar.gz",
-      "hash": "sha256-DaMrC8WglU3uYxOnl9+7dh+qcpQGtaIF6s5VZWbE6sg="
+      "revision": "99f40fddc9a3945daac1137a3298822f86c09861",
+      "url": "https://github.com/anthropics/claude-plugins-official/archive/99f40fddc9a3945daac1137a3298822f86c09861.tar.gz",
+      "hash": "sha256-+67IWkzMK+rHiH2OIfJSlKyekofRI2XbBzGLUfbZsQY="
     }
   },
   "version": 8
