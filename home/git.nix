@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, config, ... }:
 {
   home.packages = with pkgs; [
     gh
@@ -11,7 +11,7 @@
     lfs.enable = true;
 
     signing = {
-      key = "67825262EAAF4EBE";
+      key = config.gpg.keyId;
       signByDefault = true;
       format = "openpgp";
     };
