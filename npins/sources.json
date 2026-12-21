@@ -38,9 +38,9 @@
       },
       "branch": "main",
       "submodules": false,
-      "revision": "b2fb44151ea2afdfc7a15b5928eff495285e2dc4",
-      "url": "https://github.com/mattpocock/skills/archive/b2fb44151ea2afdfc7a15b5928eff495285e2dc4.tar.gz",
-      "hash": "sha256-FU/CPeAqkPG/uxgr5whV8KHBMIDeGlNlvnt8bJm4dt4="
+      "revision": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+      "url": "https://github.com/mattpocock/skills/archive/6634aff3416b6cd9cc6ac825ab68349096ff35eb.tar.gz",
+      "hash": "sha256-4hKYMz0//J5qbnQK8kNRJ5Vf/4oVByDMbnRZwazRuGM="
     },
     "claude-plugins-official": {
       "type": "Git",
@@ -51,9 +51,9 @@
       },
       "branch": "main",
       "submodules": false,
-      "revision": "99f40fddc9a3945daac1137a3298822f86c09861",
-      "url": "https://github.com/anthropics/claude-plugins-official/archive/99f40fddc9a3945daac1137a3298822f86c09861.tar.gz",
-      "hash": "sha256-+67IWkzMK+rHiH2OIfJSlKyekofRI2XbBzGLUfbZsQY="
+      "revision": "c9308d8f85c0dd11919e9c9620743e5246980241",
+      "url": "https://github.com/anthropics/claude-plugins-official/archive/c9308d8f85c0dd11919e9c9620743e5246980241.tar.gz",
+      "hash": "sha256-URuxIAZKCaFV7MkCvO2aEQgp2JZGwfwFx2S6+on+L1Y="
     }
   },
   "version": 8
