@@ -25,12 +25,26 @@ let
     "productivity"
   ];
 
+  # Caveman Cloud ops and cavecrew (needs agent definitions a skill-only install
+  # lacks). Not for Codex or OpenCode.
+  excludedSkills = [
+    "cavecrew"
+    "caveman-discover"
+    "caveman-evidence-review"
+    "caveman-learn"
+    "caveman-manage"
+    "caveman-optimize"
+    "caveman-setup"
+    "caveman-stats"
+  ];
+
   # ./skills/<name>/SKILL.md; must be git-tracked for the flake to see it.
   ownSkills = optionalAttrs (builtins.pathExists ./skills) (skillsIn ./skills);
 in
 {
   inherit
     caveman
+    excludedSkills
     karpathy
     mattPocock
     mattPocockSkills
@@ -39,19 +53,10 @@ in
 
   official = sources.claude-plugins-official;
 
-  # For ~/.agents/skills. Drops Caveman Cloud ops and cavecrew (needs agent
-  # definitions a skill-only install lacks).
+  # For ~/.agents/skills.
   sharedSkills =
-    removeAttrs (skillsIn "${caveman}/skills" // skillsIn "${karpathy}/skills" // mattPocockSkills) [
-      "cavecrew"
-      "caveman-discover"
-      "caveman-evidence-review"
-      "caveman-learn"
-      "caveman-manage"
-      "caveman-optimize"
-      "caveman-setup"
-      "caveman-stats"
-      "grill-me"
-    ]
+    removeAttrs (
+      skillsIn "${caveman}/skills" // skillsIn "${karpathy}/skills" // mattPocockSkills
+    ) excludedSkills
     // ownSkills;
 }
