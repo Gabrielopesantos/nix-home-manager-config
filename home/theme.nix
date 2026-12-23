@@ -6,7 +6,7 @@
     base16Scheme = "${pkgs.base16-schemes}/share/themes/tomorrow-night.yaml";
 
     fonts.monospace = {
-      package = pkgs.nerd-fonts.noto;
+      package = pkgs.noto-fonts;
       name = "Noto Sans Mono";
     };
     fonts.sizes.terminal = 13;

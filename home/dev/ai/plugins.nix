@@ -26,7 +26,7 @@ let
   ];
 
   # Caveman Cloud ops and cavecrew (needs agent definitions a skill-only install
-  # lacks). Not for Codex or OpenCode.
+  # lacks). Not for OpenCode.
   excludedSkills = [
     "cavecrew"
     "caveman-discover"

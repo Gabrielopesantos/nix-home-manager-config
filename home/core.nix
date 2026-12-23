@@ -12,4 +12,11 @@
   systemd.user.startServices = "sd-switch";
 
   programs.home-manager.enable = true;
+
+  # The NixOS GC runs as root and does not expire generations in ~/.local/state/nix/profiles.
+  nix.gc = {
+    automatic = true;
+    dates = "weekly";
+    options = "--delete-older-than 14d";
+  };
 }
