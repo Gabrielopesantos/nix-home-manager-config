@@ -8,10 +8,6 @@ with lib;
 {
   config = mkIf config.devTools.enable {
     home.packages = with pkgs; [
-      # Rust
-      rustc
-      cargo
-
       # Node (floats on nixos-unstable)
       nodejs_latest
 
