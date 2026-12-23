@@ -9,6 +9,7 @@ with lib;
   imports = [
     ./claude.nix
     ./codex.nix
+    ./opencode.nix
   ];
 
   config = mkIf config.devTools.enable {
@@ -17,9 +18,6 @@ with lib;
       mapAttrs' (name: path: nameValuePair ".agents/skills/${name}" { source = path; })
         (import ./plugins.nix { inherit lib; }).sharedSkills;
 
-    # Claude Code and Codex get AGENTS.md via `context`; OpenCode is a plain package.
-    xdg.configFile."opencode/AGENTS.md".source = ./AGENTS.md;
-
     # Shared by modules with enableMcpIntegration.
     programs.mcp = {
       enable = true;
@@ -27,7 +25,6 @@ with lib;
     };
 
     home.packages = with pkgs; [
-      opencode
       code-cursor
 
       # Usage tracking

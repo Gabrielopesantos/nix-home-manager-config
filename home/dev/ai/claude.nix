@@ -14,8 +14,9 @@ with lib;
       settings = {
         alwaysThinkingEnabled = true;
         effortLevel = "high";
-        mcpServers = { };
-        model = "claude-sonnet-5[1m]";
+        # security-guidance: keep the pattern warnings and the commit key scan, not
+        # the model reviews (they need API credentials or use plan limits).
+        env.ENABLE_CODE_SECURITY_REVIEW = "0";
         permissions = {
           allow = [
             "Read(${config.home.homeDirectory}/.claude/**)"
@@ -30,8 +31,6 @@ with lib;
         theme = "dark-ansi";
         tui = "fullscreen";
       };
-
-      settingsFile = jsonFormat.generate "claude-code-settings.json" settings;
 
       # Plugin with `skills` flattened to skills/<name>, loaded by default discovery.
       mkSkillPlugin =
@@ -57,7 +56,9 @@ with lib;
       };
 
       # Own skills + manifest-less upstream skills. A plugin, not
-      # programs.claude-code.skills: OpenCode also reads ~/.claude/skills/*/SKILL.md.
+      # programs.claude-code.skills, to keep them out of the top level of
+      # ~/.claude/skills. OpenCode searches that directory recursively, so it still
+      # finds plugin skills; ./opencode.nix denies the unwanted ones.
       localSkills = mkSkillPlugin {
         name = "claude-plugin-local-skills";
         manifest = jsonFormat.generate "local-skills-plugin.json" { name = "local"; };
@@ -68,6 +69,11 @@ with lib;
     in
     {
       programs.claude-code.enable = true;
+
+      # Claude Code edits settings.json at runtime; merge declared keys into a
+      # writable file. `model` is not declared, so the /model choice persists.
+      programs.claude-code.mutableSettings = true;
+      programs.claude-code.settings = settings;
 
       # ~/.claude/CLAUDE.md
       programs.claude-code.context = ./AGENTS.md;
@@ -123,17 +129,9 @@ with lib;
         claude-plugin-mattpocock-skills = mattPocockFlat;
         claude-plugin-local-skills = localSkills;
         claude-md-management = "${plugins.official}/plugins/claude-md-management";
-        code-review = "${plugins.official}/plugins/code-review";
-        commit-commands = "${plugins.official}/plugins/commit-commands";
-        pr-review-toolkit = "${plugins.official}/plugins/pr-review-toolkit";
         skill-creator = "${plugins.official}/plugins/skill-creator";
         security-guidance = "${plugins.official}/plugins/security-guidance";
       };
-
-      # Writable copy: Claude Code edits settings.json at runtime. Each switch resets it.
-      home.activation.claudeSettings = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-        install -Dm644 ${settingsFile} "${config.home.homeDirectory}/.claude/settings.json"
-      '';
 
       home.file.".claude/statusline-command.sh".source =
         config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nix-home-manager-config/claude/statusline-command.sh";
