@@ -17,21 +17,36 @@ with lib;
         enable = true;
 
         settings = {
-          model = "xai/grok-4.6";
-          default_agent = "plan";
+          model = "claude-agent/claude-opus-5-6";
+          default_agent = "build";
 
-          # OpenCode allows everything by default. The last matching rule wins.
-          permissions = [
-            (rule "shell" "ask" "*")
-          ]
-          ++ map (rule "shell" "allow") [
-            "git status *"
-            "git diff *"
-            "git log *"
-            "ls *"
-          ]
-          # OpenCode also finds these inside the plugins in ~/.claude/skills.
-          ++ map (rule "skill" "deny") plugins.excludedSkills;
+          # OpenCode allows everything by default, so list only what must ask.
+          # Do not add a `*` allow rule: it also overrides the plan agent's edit
+          # block and the .env prompt. This list is not a sandbox.
+          permissions =
+            map (rule "shell" "ask") [
+              "sudo *"
+              "rm *"
+              "dd *"
+              "mkfs*"
+              "ssh *"
+              "scp *"
+              "rsync *"
+              "git push *"
+              "git * push *"
+              "git reset --hard *"
+              "git clean *"
+              "gh * create *"
+              "gh * merge *"
+              "gh api *"
+              "nixos-rebuild *"
+              "home-manager *"
+              "make update *"
+              "systemctl *"
+              "sops *"
+            ]
+            # OpenCode also finds these inside the plugins in ~/.claude/skills.
+            ++ map (rule "skill" "deny") plugins.excludedSkills;
 
           # Loads its hooks and skills from the source tree around it.
           plugins = [ "${plugins.caveman}/src/plugins/opencode" ];
