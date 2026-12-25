@@ -44,9 +44,6 @@ in
     # Keep native Up-arrow history in all shells; Ctrl-R opens Atuin.
     flags = [ "--disable-up-arrow" ];
     settings = {
-      # Search UI opens as a floating tmux popup instead of drawing over the
-      # pane (falls back to normal rendering outside tmux).
-      tmux.enabled = true;
       # Adds "workspace" (current git repo tree) to the ctrl-r filter modes
       # you can cycle through. Default search scope stays global.
       workspaces = true;
