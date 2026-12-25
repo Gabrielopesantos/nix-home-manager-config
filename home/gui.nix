@@ -27,7 +27,6 @@ with lib;
       sqlitebrowser
       wireshark
       signal-desktop
-      telegram-desktop
       nextcloud-client
       bitwarden-desktop
       kooha
