@@ -11,6 +11,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: DeterminateSystems/nix-installer-action@v16
+        with:
+          # rex-rune is otherwise compiled from source. This trusts that
+          # project's signing key, in this build-only job.
+          extra-conf: |
+            extra-substituters = https://rex-rune.cachix.org
+            extra-trusted-public-keys = rex-rune.cachix.org-1:a4YAUumUdnqntmKL5x1x7tg5v6JQ7Th2S8oBIZlO71E=
       - run: nix flake check
       - run: nix fmt -- --check $(git ls-files '*.nix')
       - run: nix build .#homeConfigurations.gabriel.activationPackage .#homeConfigurations.gabriel-headless.activationPackage --no-link
