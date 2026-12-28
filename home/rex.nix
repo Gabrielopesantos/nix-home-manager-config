@@ -14,6 +14,9 @@
   # home-manager does not manage ~/.ssh/config here (programs.ssh is off).
   programs.rex.sshGuard = false;
 
+  # Key bindings. To apply a change without a restart, run `rex config reload`.
+  xdg.configFile."rex/init.lua".source = ./rex.lua;
+
   # Unofficial client: Rex has no official Linux app.
   home.packages = lib.optional config.gui.enable pkgs.rex-rune;
 }
