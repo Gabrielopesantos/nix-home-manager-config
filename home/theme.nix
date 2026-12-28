@@ -18,6 +18,9 @@
     # Hyprland is not used; its Stylix target triggers a configType warning.
     targets.hyprland.enable = false;
 
+    # river is not used; its Stylix target sets a renamed option.
+    targets.river.enable = false;
+
     # KDE and GTK are managed by NixOS, not by this home-manager config.
     targets.gtk.enable = false;
     targets.kde.enable = false;
