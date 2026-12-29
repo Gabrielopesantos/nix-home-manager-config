@@ -19,7 +19,8 @@ with lib;
       brave
       gromit-mpx
       protonmail-desktop
-      proton-vpn
+      # TEMPORARY: remove when https://github.com/NixOS/nixpkgs/pull/607213 arrives
+      (proton-vpn.overrideAttrs { dontCheckPythonMetadata = true; })
       obsidian
       discord
       vlc
