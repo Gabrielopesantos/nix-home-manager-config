@@ -24,10 +24,9 @@ end
 bind("z", "pane.zoom")
 bind("x", "pane.close")
 
--- Copy, paste, sessions, config
+-- Copy, paste, config
 bind("[", "pane.copy_mode")
 bind("shift+p", "pane.paste")
-bind("s", "session.switch")
 bind("shift+r", "client.config.reload")
 
 -- Send Ctrl+A to the program in the pane
@@ -37,6 +36,13 @@ bind("a", "pane.send_key", { key = "ctrl+a" })
 rex.mode("resize", { exclusive = true })
 bind("r", "client.mode.enter", { name = "resize" })
 for key, direction in pairs({ h = "left", j = "down", k = "up", l = "right" }) do
-  rex.bind("resize/" .. key, "pane.resize", { direction = direction })
+	rex.bind("resize/" .. key, "pane.resize", { direction = direction })
 end
 rex.bind("resize/enter", "client.mode.exit")
+
+-- Session mode: Ctrl+A s, then j/k as often as necessary. Esc or Enter leaves.
+rex.mode("session", { exclusive = true })
+bind("s", "client.mode.enter", { name = "session" })
+rex.bind("session/j", "session.next")
+rex.bind("session/k", "session.previous")
+rex.bind("session/enter", "client.mode.exit")
