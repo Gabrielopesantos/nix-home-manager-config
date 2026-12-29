@@ -24,7 +24,13 @@ with lib;
     };
 
     home.packages = with pkgs; [
-      code-cursor
+      # TEMPORARY: remove when https://github.com/NixOS/nixpkgs/pull/603519 arrives
+      (callPackage "${
+        builtins.fetchTarball {
+          url = "https://github.com/NixOS/nixpkgs/archive/fc2797372a7028ad01b7976eaa5a1bcd5f9e9b8f.tar.gz";
+          sha256 = "sha256-HDwJs+lT5KsmvYT3JuWg+A0UmiFYxb2OxJkAVUDSrfc=";
+        }
+      }/pkgs/by-name/co/code-cursor/package.nix" { })
 
       # Usage tracking
       ccusage
