@@ -13,6 +13,9 @@ with lib;
     in
     {
       # No `skills`: OpenCode reads ~/.agents/skills (./default.nix).
+      # OpenCode wrote an empty cli.json before home-manager managed it.
+      xdg.configFile."opencode/cli.json".force = true;
+
       programs.opencode = {
         enable = true;
 
@@ -54,6 +57,13 @@ with lib;
 
         # Stylix sets this, but OpenCode 2 ignores it and home-manager warns.
         tui = mkForce { };
+
+        # So select the Stylix theme here. Its `dark` colors are the active
+        # palette, also in the light specialisation.
+        cli.theme = {
+          name = "stylix";
+          mode = "dark";
+        };
 
         context = ./AGENTS.md;
         enableMcpIntegration = true;
