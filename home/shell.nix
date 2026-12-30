@@ -59,7 +59,7 @@ in
 
   programs.zoxide.enable = true;
 
-  # Same info as the old tide prompt. Left: path, git. Right: exit status, slow-command time, ssh/root user@host,
+  # Left: path, git. Right: exit status, slow-command time, ssh/root user@host,
   # background jobs, direnv, nix shell, containers, cloud/k8s contexts and
   # language versions. Language modules only show inside a matching project.
   programs.starship = {
@@ -115,7 +115,7 @@ in
         format = "[$duration]($style) ";
       };
       status.disabled = false;
-      # Off by default in starship; tide showed all of these.
+      # Off by default in starship.
       direnv = {
         disabled = false;
         symbol = "direnv ";

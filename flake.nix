@@ -82,7 +82,6 @@
       devShells = forAllSystems (system: {
         default = (pkgsFor system).mkShell {
           packages = with (pkgsFor system); [
-            git-crypt
             npins
           ];
         };

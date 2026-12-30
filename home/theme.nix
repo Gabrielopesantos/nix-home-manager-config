@@ -11,13 +11,6 @@
     };
     fonts.sizes.terminal = 13;
 
-    # Stylix's rofi module still sets the renamed `programs.rofi.font`,
-    # which prints an eval warning. rofi is not used here.
-    targets.rofi.enable = false;
-
-    # Hyprland is not used; its Stylix target triggers a configType warning.
-    targets.hyprland.enable = false;
-
     # river is not used; its Stylix target sets a renamed option.
     targets.river.enable = false;
 

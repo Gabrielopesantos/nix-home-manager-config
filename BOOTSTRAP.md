@@ -15,13 +15,15 @@ Restart shell or source the Nix profile after install.
 ## 2. Clone config
 
 ```sh
-git clone <repo-url> ~/.config/home-manager
+git clone <repo-url> ~/nix-home-manager-config
 ```
+
+Use this path: the Claude Code status line links to a script in it.
 
 ## 3. First switch
 
 ```sh
-cd ~/.config/home-manager
+cd ~/nix-home-manager-config
 nix run home-manager -- switch --flake .#gabriel
 ```
 
@@ -32,16 +34,7 @@ For the first headless switch, use `nix run home-manager -- switch --flake .#gab
 If you use `NPINS_OVERRIDE_*` environment variables for local plugin sources,
 run `home-manager switch --impure --flake .#gabriel` explicitly.
 
-## 4. Configure the fish prompt
-
-tide stores its configuration in fish universal variables, so it cannot be managed
-declaratively. Run the wizard once per machine:
-
-```sh
-tide configure
-```
-
-## 5. Set fish as default shell (non-NixOS only)
+## 4. Set fish as default shell (non-NixOS only)
 
 Home Manager installs fish but can't write `/etc/shells` on non-NixOS:
 
@@ -54,4 +47,4 @@ Log out and back in for the change to take effect.
 
 ## NixOS
 
-On NixOS, home-manager can be used standalone (same steps above) or as a NixOS module. With standalone, fish shell path registration is handled automatically via `programs.fish.enable`.
+On NixOS, home-manager can be used standalone (same steps above) or as a NixOS module. With standalone, set `programs.fish.enable = true` in the NixOS configuration: that adds fish to `/etc/shells`.
