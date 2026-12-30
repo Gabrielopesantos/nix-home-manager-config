@@ -3,14 +3,7 @@
   programs.bat.enable = true;
 
   home.packages = with pkgs; [
-    # TEMPORARY: remove when https://github.com/NixOS/nixpkgs/pull/607650 arrives
-    (devenv.override {
-      nixVersions = pkgs.nixVersions // {
-        nixComponents_git = pkgs.nixVersions.nixComponents_git.overrideScope (
-          _: _: { inherit (pkgs) libgit2; }
-        );
-      };
-    })
+    devenv
     dust
     fastfetch
     fd
