@@ -38,9 +38,9 @@
       },
       "branch": "main",
       "submodules": false,
-      "revision": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
-      "url": "https://github.com/mattpocock/skills/archive/6634aff3416b6cd9cc6ac825ab68349096ff35eb.tar.gz",
-      "hash": "sha256-4hKYMz0//J5qbnQK8kNRJ5Vf/4oVByDMbnRZwazRuGM="
+      "revision": "a4351dd7ce7ab86cc94a183efb05abaccbae2470",
+      "url": "https://github.com/mattpocock/skills/archive/a4351dd7ce7ab86cc94a183efb05abaccbae2470.tar.gz",
+      "hash": "sha256-eypp4zpMWzfbE2vC3VZoNG/eOM4QcpPye50PMTPE6L4="
     },
     "claude-plugins-official": {
       "type": "Git",
