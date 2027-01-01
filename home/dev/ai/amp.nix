@@ -1,4 +1,3 @@
-# The Amp coding agent. Not `programs.amp`: that is a text editor.
 {
   config,
   lib,

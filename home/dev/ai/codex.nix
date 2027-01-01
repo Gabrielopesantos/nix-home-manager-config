@@ -16,7 +16,6 @@ with lib;
       mutableSettings = true;
       settings = {
         approval_policy = "on-request";
-        # A reviewer agent decides on requests to leave the sandbox.
         approvals_reviewer = "auto_review";
         sandbox_mode = "workspace-write";
         sandbox_workspace_write.network_access = false;

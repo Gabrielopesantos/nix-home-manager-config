@@ -1,4 +1,3 @@
-# Grok Build. home-manager has no module for it.
 {
   config,
   lib,
@@ -11,7 +10,6 @@ with lib;
     let
       settings = {
         mcp_servers = mapAttrs (_: server: { inherit (server) url; }) config.programs.mcp.servers;
-        # A classifier reviews tool calls and asks when it does not approve one.
         ui.permission_mode = "auto";
 
         # By default Grok also loads the files of Claude Code and Codex. That loads
