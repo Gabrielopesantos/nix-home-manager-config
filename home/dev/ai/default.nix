@@ -10,13 +10,12 @@ with lib;
     ./claude.nix
     ./opencode.nix
     # On trial: keep the ones in use and remove the others.
-    ./amp.nix
     ./codex.nix
     ./grok.nix
   ];
 
   config = mkIf config.devTools.enable {
-    # Read by OpenCode, Codex, Amp and Grok. Claude Code gets plugins instead
+    # Read by OpenCode, Codex and Grok. Claude Code gets plugins instead
     # (./claude.nix).
     home.file =
       mapAttrs' (name: path: nameValuePair ".agents/skills/${name}" { source = path; })
