@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  pkgs,
   ...
 }:
 with lib;
@@ -18,6 +19,7 @@ with lib;
 
       programs.opencode = {
         enable = true;
+        package = pkgs.llm-agents.opencode;
 
         settings = {
           model = "claude-agent/claude-opus-5-6";

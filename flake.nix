@@ -11,7 +11,6 @@
       url = "github:nix-community/stylix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    grok-bot.url = "github:jordangarrison/grok-bot-flake";
     nix-index-database = {
       url = "github:nix-community/nix-index-database";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -22,6 +21,8 @@
     };
     # Keeps its own nixpkgs: another one misses the rex-rune binary cache.
     rex-rune.url = "github:shuv1337/rex-rune/v0.25.1";
+    # AI tools, updated daily. Keeps its own nixpkgs, for its binary cache.
+    llm-agents.url = "github:numtide/llm-agents.nix";
   };
 
   outputs =
@@ -30,10 +31,10 @@
       nixpkgs,
       home-manager,
       stylix,
-      grok-bot,
       nix-index-database,
       rex,
       rex-rune,
+      llm-agents,
     }:
     let
       systems = [
@@ -48,8 +49,10 @@
           inherit system;
           config.allowUnfree = true;
           overlays = [
-            grok-bot.overlays.default
-            (_: _: { rex-rune = rex-rune.packages.${system}.default; })
+            (_: _: {
+              rex-rune = rex-rune.packages.${system}.default;
+              llm-agents = llm-agents.packages.${system};
+            })
           ];
         };
     in

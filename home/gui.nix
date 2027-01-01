@@ -30,7 +30,7 @@ with lib;
       nextcloud-client
       bitwarden-desktop
       kooha
-      grok-bot
+      llm-agents.grok-bot
     ];
 
     # Module (not just the package) so Stylix can write the zathura colors.
