@@ -8,7 +8,7 @@ with lib;
 {
   config = mkIf config.devTools.enable {
     home.packages = with pkgs; [
-      # Node (floats on nixos-unstable)
+      # Node
       nodejs_latest
 
       # Python
