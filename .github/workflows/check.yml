@@ -20,11 +20,11 @@ jobs:
           ref: ${{ inputs.ref }}
       - uses: DeterminateSystems/nix-installer-action@v16
         with:
-          # rex-rune is otherwise compiled from source. This trusts that
-          # project's signing key, in this build-only job.
+          # rex-rune and the llm-agents tools are otherwise compiled from source.
+          # This trusts the signing keys of those projects, in this build-only job.
           extra-conf: |
-            extra-substituters = https://rex-rune.cachix.org
-            extra-trusted-public-keys = rex-rune.cachix.org-1:a4YAUumUdnqntmKL5x1x7tg5v6JQ7Th2S8oBIZlO71E=
+            extra-substituters = https://rex-rune.cachix.org https://cache.numtide.com
+            extra-trusted-public-keys = rex-rune.cachix.org-1:a4YAUumUdnqntmKL5x1x7tg5v6JQ7Th2S8oBIZlO71E= niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g=
       - run: nix flake check
       - run: nix fmt -- --check $(git ls-files '*.nix')
       - run: nix build .#homeConfigurations.gabriel.activationPackage .#homeConfigurations.gabriel-headless.activationPackage --no-link

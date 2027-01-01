@@ -69,6 +69,7 @@ with lib;
     in
     {
       programs.claude-code.enable = true;
+      programs.claude-code.package = pkgs.llm-agents.claude-code;
 
       # Claude Code edits settings.json at runtime; merge declared keys into a
       # writable file. `model` is not declared, so the /model choice persists.

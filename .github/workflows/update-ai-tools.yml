@@ -1,0 +1,59 @@
+name: update-ai-tools
+
+on:
+  schedule:
+    # Before the weekly flake.lock update, which changes the same file.
+    - cron: "0 3 * * *" # Daily 03:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+# The check runs here, not on the pull request: GitHub holds the runs of a pull
+# request that GITHUB_TOKEN opened until someone approves them.
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    outputs:
+      number: ${{ steps.update.outputs.pull-request-number }}
+      sha: ${{ steps.head.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: DeterminateSystems/nix-installer-action@v16
+      - uses: DeterminateSystems/update-flake-lock@v24
+        id: update
+        with:
+          inputs: llm-agents
+          branch: update-ai-tools
+          commit-msg: "flake.lock: update the AI tools"
+          pr-title: "flake.lock: daily update of the AI tools"
+          pr-labels: dependencies
+      - name: Record the commit to check
+        id: head
+        if: steps.update.outputs.pull-request-number
+        run: echo "sha=$(gh pr view "$PR" --json headRefOid --jq .headRefOid)" >> "$GITHUB_OUTPUT"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR: ${{ steps.update.outputs.pull-request-number }}
+
+  check:
+    needs: update
+    if: needs.update.outputs.number
+    permissions:
+      contents: read
+    uses: ./.github/workflows/check.yml
+    with:
+      ref: ${{ needs.update.outputs.sha }}
+
+  # Skipped when the check fails, so the pull request stays open.
+  merge:
+    needs: [update, check]
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh pr merge "$PR" --squash --delete-branch --match-head-commit "$SHA"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          PR: ${{ needs.update.outputs.number }}
+          SHA: ${{ needs.update.outputs.sha }}
