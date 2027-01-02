@@ -29,6 +29,13 @@ jobs:
           commit-msg: "flake.lock: update the AI tools"
           pr-title: "flake.lock: daily update of the AI tools"
           pr-labels: dependencies
+      - name: Add package version changes to the pull request
+        if: steps.update.outputs.pull-request-number
+        run: .github/scripts/package-versions.sh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          PR: ${{ steps.update.outputs.pull-request-number }}
       - name: Record the commit to check
         id: head
         if: steps.update.outputs.pull-request-number
