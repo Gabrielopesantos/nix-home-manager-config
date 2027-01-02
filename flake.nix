@@ -2,13 +2,14 @@
   description = "My Home Manager configuration";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
+    nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
     home-manager = {
-      url = "github:nix-community/home-manager";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     stylix = {
-      url = "github:nix-community/stylix";
+      url = "github:nix-community/stylix/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nix-index-database = {
@@ -29,6 +30,7 @@
     {
       self,
       nixpkgs,
+      nixpkgs-unstable,
       home-manager,
       stylix,
       nix-index-database,
@@ -45,6 +47,12 @@
       forAllSystems = lib.genAttrs systems;
       pkgsFor =
         system:
+        let
+          unstable = import nixpkgs-unstable {
+            inherit system;
+            config.allowUnfree = true;
+          };
+        in
         import nixpkgs {
           inherit system;
           config.allowUnfree = true;
@@ -52,6 +60,12 @@
             (_: _: {
               rex-rune = rex-rune.packages.${system}.default;
               llm-agents = llm-agents.packages.${system};
+              inherit (unstable)
+                gh
+                k9s
+                nushell
+                zed-editor
+                ;
             })
           ];
         };
